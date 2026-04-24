@@ -1,0 +1,8 @@
+# .gitignore file
+__pycache__/
+data/
+notebooks/
+.claude/
+.venv/
+venv/
+*.pyc

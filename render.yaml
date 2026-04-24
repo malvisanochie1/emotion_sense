@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: emotion-detection-in-text
+    runtime: python
+    plan: free
+    buildCommand: "python -m pip install --upgrade pip && pip install -r requirements.txt"
+    startCommand: "streamlit run app.py --server.port=$PORT --server.address=0.0.0.0 --server.headless=true --server.enableCORS=false --server.enableXsrfProtection=false"
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.2
+      - key: PIP_DISABLE_PIP_VERSION_CHECK
+        value: "1"
+      - key: PYTHONUNBUFFERED
+        value: "1"
